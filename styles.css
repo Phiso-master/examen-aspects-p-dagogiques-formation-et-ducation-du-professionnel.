@@ -1,0 +1,344 @@
+/* Importation de police professionnelle */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    /* Couleurs vibrantes */
+    --primary-color: #ff8c00; /* Orange dynamique */
+    --secondary-color: #007bff; /* Bleu pour les accents */
+    --background-color: #f4f7f9;
+    --card-background: #ffffff;
+    --border-color: #e9ecef;
+    --success-color: #28a745;
+    --plus-color: #28a745;
+    --moins-color: #dc3545; /* Rouge pour les erreurs/erreurs */
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: #343a40;
+    line-height: 1.6;
+}
+
+/* --- EN-TÊTE PROFESSIONNEL ET TITRES --- */
+header {
+    background-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-image {
+    background: url('https://via.placeholder.com/1200x150/007bff/FFFFFF?text=Milieu+professionnel+ou+médical') no-repeat center center/cover;
+    height: 150px;
+    opacity: 0.8; 
+}
+
+.header-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 40px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.4); 
+    /* AJOUT : Centrage du titre principal */
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Montserrat', sans-serif;
+    margin-top: 0;
+    font-size: 2.2em;
+    line-height: 1.2;
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+    margin-top: 0;
+    font-size: 1.8em;
+}
+
+/* RETRAIT DES RÈGLES ::first-letter car la casse est gérée directement dans le HTML */
+
+h3 {
+    color: #343a40;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 10px;
+}
+
+
+.explanatory-text {
+    padding: 15px 30px;
+    border-left: 5px solid var(--primary-color);
+    margin-bottom: 30px;
+}
+.explanatory-text .section-description {
+    margin: 0;
+    font-style: italic;
+}
+
+main {
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0px auto 40px auto;
+}
+
+.card {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+
+
+.section-description {
+    color: var(--secondary-color);
+    margin-bottom: 25px;
+}
+
+/* --- QUESTIONS GÉNÉRALES ET CHOIX MULTIPLES --- */
+.question-item {
+    margin-bottom: 25px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 15px;
+}
+.question-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* GROUPE EN ERREUR - Visuel d'erreur personnalisé */
+.choice-group.error, .rating-group.error {
+    border: 2px solid var(--moins-color);
+    padding: 10px;
+    border-radius: 8px;
+    background-color: rgba(220, 53, 69, 0.05);
+}
+
+/* Conteneur des choix (flex) */
+.choice-group, .rating-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Style de base de l'étiquette (le "bouton" cliquable) */
+.choice-group label,
+.rating-group label {
+    font-weight: normal;
+    background-color: var(--background-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; 
+    align-items: center; 
+    white-space: nowrap;
+}
+
+/* Masquer l'input radio natif */
+.choice-group input[type="radio"],
+.rating-group input[type="radio"] {
+    display: none; 
+}
+
+/* Règle CSS pour la sélection (pour la robustesse) */
+.choice-group input[type="radio"]:checked + label,
+.rating-group input[type="radio"]:checked + label {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 6px rgba(255, 140, 0, 0.4);
+}
+
+/* RÈGLE DÉFINITIVE : Utilisation de la classe JS et !important pour forcer le style */
+.choice-group label.is-selected,
+.rating-group label.is-selected {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important; 
+    box-shadow: 0 4px 6px rgba(255, 140, 0, 0.4);
+}
+
+/* --- FORMULAIRE ET CURSEURS (SECTION 2) --- */
+.criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px 30px;
+}
+
+.criterion {
+    display: flex;
+    flex-direction: column;
+}
+.criterion label { font-weight: 600; margin-bottom: 8px; }
+
+/* Styling du curseur */
+.criterion input[type="range"] { 
+    width: 100%; 
+    height: 25px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+.criterion input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    margin-top: -7px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.criterion input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 5px;
+    cursor: pointer;
+    background: #ccc;
+    border-radius: 3px;
+}
+
+.criterion input[type="range"] + span { 
+    display: block; 
+    text-align: right; 
+    font-weight: bold; 
+    color: var(--primary-color); 
+    margin-top: -10px; 
+}
+
+
+/* --- GRAPHIQUES (SECTION 3) --- */
+.charts-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.chart-box {
+    flex: 1;
+    min-width: 350px;
+    max-width: 500px;
+    text-align: center;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.chart-wrapper {
+    height: 350px; 
+    width: 100%;
+}
+
+/* --- PLUS/MOINS (SECTION 4) --- */
+.plus-moins-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.grid-label {
+    font-weight: 600;
+    padding: 8px;
+    border-radius: 4px;
+    text-align: center;
+    color: white;
+}
+.plus-label { background-color: var(--plus-color); }
+.moins-label { background-color: var(--moins-color); }
+
+.plus-moins-grid textarea {
+    min-height: 100px;
+    margin-bottom: 0;
+}
+
+
+/* --- SOUMISSION --- */
+textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    resize: vertical;
+    margin-bottom: 20px;
+    font-family: 'Roboto', sans-serif;
+    box-sizing: border-box; 
+}
+
+.submit-footer {
+    text-align: right;
+    margin-top: 30px;
+}
+
+button#submitBtn {
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    text-transform: uppercase;
+}
+
+button#submitBtn:hover {
+    background-color: #e67e00;
+    transform: translateY(-1px);
+}
+
+.success-message {
+    color: var(--success-color);
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid var(--success-color);
+    background-color: #e9f7ef;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #343a40;
+    color: white;
+    font-size: 0.9em;
+}
+
+/* --- Réactivité --- */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 15px 20px;
+    }
+    .charts-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .chart-box {
+        min-width: 100%;
+    }
+    .criteria-grid, .plus-moins-grid {
+        grid-template-columns: 1fr;
+    }
+    .field-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

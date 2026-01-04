@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évaluation de la formation : Épilepsie</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Évaluation de la formation <br>Épilepsie : compréhension de la pathologie et de sa prise en charge, y compris en situation d’urgence.</h1>
+        </div>
+        <div class="header-image">
+            </div>
+    </header>
+
+    <main>
+        <div class="card explanatory-text">
+            <p class="section-description">
+                Afin d’améliorer la formation, j’ai besoin de vous pour que celle-ci corresponde aux besoins des formés. Et qui de mieux placé que vous, qui venez de la vivre. Ce questionnaire est anonyme.
+            </p>
+        </div>
+
+        <form id="evaluationForm" novalidate>
+            
+            <section class="card organization-section">
+                <h2>1. Organisation et logistique</h2>
+                
+                <div class="field-group">
+                    <label for="evaluationDate" class="date-label">Date :</label>
+                    <input type="date" id="evaluationDate">
+                </div>
+                
+                <div class="question-list">
+                    
+                    <div class="question-item">
+                        <p class="question-title">Durée de la formation : était-elle adaptée :</p>
+                        <div class="choice-group" data-required-name="dureeFormation">
+                            <label><input type="radio" name="dureeFormation" value="oui" required> Oui</label>
+                            <label><input type="radio" name="dureeFormation" value="non" required> Non</label>
+                            <label><input type="radio" name="dureeFormation" value="partiellement" required> Partiellement</label>
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <p class="question-title">Rythme de la formation :</p>
+                        <div class="choice-group" data-required-name="rythmeFormation">
+                            <label><input type="radio" name="rythmeFormation" value="trop_rapide" required> Trop rapide</label>
+                            <label><input type="radio" name="rythmeFormation" value="adapte" required> Adapté</label>
+                            <label><input type="radio" name="rythmeFormation" value="trop_lent" required> Trop lent</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question-item">
+                        <p class="question-title">Qualité des supports pédagogiques : étaient-ils adaptés :</p>
+                        <div class="choice-group" data-required-name="supportsAdaptes">
+                            <label><input type="radio" name="supportsAdaptes" value="oui" required> Oui</label>
+                            <label><input type="radio" name="supportsAdaptes" value="non" required> Non</label>
+                            <label><input type="radio" name="supportsAdaptes" value="partiellement" required> Partiellement</label>
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <p class="question-title">Conditions matérielles (salle, environnement, matériel) : étaient-elles adéquates :</p>
+                        <div class="choice-group" data-required-name="conditionsAdequates">
+                            <label><input type="radio" name="conditionsAdequates" value="oui" required> Oui</label>
+                            <label><input type="radio" name="conditionsAdequates" value="non" required> Non</label>
+                            <label><input type="radio" name="conditionsAdequates" value="partiellement" required> Partiellement</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card form-section">
+                <h2>2. Votre notation détaillée</h2>
+                <p class="section-description">Veuillez noter chaque critère de 1 (Faiblement satisfait) à 5 (Totalement satisfait).</p>
+                
+                <div class="sub-section">
+                    <h3>2.1. Animation et pédagogie</h3>
+                    <div class="criteria-grid" id="animationCriteria">
+                        <div class="criterion">
+                            <label for="maitriseFormateur">Maîtrise du formateur :</label>
+                            <input type="range" id="maitriseFormateur" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                        <div class="criterion">
+                            <label for="adaptationFormateur">Adaptation du formateur au groupe :</label>
+                            <input type="range" id="adaptationFormateur" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                        <div class="criterion">
+                            <label for="qualiteQuestions">Qualité des réponses aux questions :</label>
+                            <input type="range" id="qualiteQuestions" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                        <div class="criterion">
+                            <label for="informationClaires">Informations claires et pertinentes :</label>
+                            <input type="range" id="informationClaires" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                        <div class="criterion">
+                            <label for="participationEchanges">Participation et échanges favorisés par le formateur :</label>
+                            <input type="range" id="participationEchanges" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-section">
+                    <h3>2.2. Contenu et organisation</h3>
+                    <div class="criteria-grid" id="contenuCriteria">
+                        <div class="criterion">
+                            <label for="objectifsAtteints">Objectifs annoncés sont atteints :</label>
+                            <input type="range" id="objectifsAtteints" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                        <div class="criterion">
+                            <label for="contenuAttentes">Contenu correspond aux attentes :</label>
+                            <input type="range" id="contenuAttentes" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                        <div class="criterion">
+                            <label for="informationsStructurees">Informations claires et structurées :</label>
+                            <input type="range" id="informationsStructurees" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                        <div class="criterion">
+                            <label for="niveauDifficulte">Niveau de difficulté :</label>
+                            <input type="range" id="niveauDifficulte" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                        <div class="criterion">
+                            <label for="pertinenceExemples">Pertinence des exemples et des exercices pratiques :</label>
+                            <input type="range" id="pertinenceExemples" min="1" max="5" value="3" data-label="3" required>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card chart-section">
+                <h2>3. Aperçu de votre évaluation graphique</h2>
+                <p class="section-description chart-tip">Vos notes sont immédiatement reportées sur les deux diagrammes ci-dessous pour une visualisation rapide.</p>
+                
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <h3>Animation et pédagogie</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="radarChartAnimation"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-box">
+                        <h3>Contenu et organisation</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="radarChartContenu"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card impact-section">
+                <h2>4. Impact et satisfaction globale</h2>
+                
+                <div class="question-item">
+                    <p class="question-title">Utilité dans notre pratique professionnelle :</p>
+                    <div class="choice-group" data-required-name="utilitePratique">
+                        <label><input type="radio" name="utilitePratique" value="oui" required> Oui</label>
+                        <label><input type="radio" name="utilitePratique" value="non" required> Non</label>
+                        <label><input type="radio" name="utilitePratique" value="partiellement" required> Partiellement</label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-title">Ce que vous avez le plus apprécié et le moins apprécié :</p>
+                    <div class="plus-moins-grid">
+                        <label for="plusApprecie" class="grid-label plus-label">➕ Ce que j'ai apprécié</label>
+                        <label for="moinsApprecie" class="grid-label moins-label">➖ Ce que j'ai moins apprécié</label>
+                        <textarea id="plusApprecie" placeholder="Ex: La clarté des exemples pratiques"></textarea>
+                        <textarea id="moinsApprecie" placeholder="Ex: Le temps alloué aux cas cliniques"></textarea>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-title">Pistes d'amélioration :</p>
+                    <textarea id="pistesAmelioration" placeholder="Vos idées pour améliorer la formation..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <p class="question-title">Note globale :</p>
+                    <div class="rating-group" data-required-name="noteGlobale">
+                        <label><input type="radio" name="noteGlobale" value="1" required> 1</label>
+                        <label><input type="radio" name="noteGlobale" value="2" required> 2</label>
+                        <label><input type="radio" name="noteGlobale" value="3" required> 3</label>
+                        <label><input type="radio" name="noteGlobale" value="4" required> 4</label>
+                        <label><input type="radio" name="noteGlobale" value="5" required> 5</label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-title">Autres remarques ou suggestions :</p>
+                    <textarea id="autresRemarques" placeholder="Tout autre commentaire pertinent..."></textarea>
+                </div>
+                
+                <div class="submit-footer">
+                    <button type="submit" id="submitBtn">Soumettre Mon évaluation</button>
+                </div>
+                <p id="submissionMessage" class="success-message" style="display:none;">
+                    Merci ! Votre évaluation a été soumise avec succès.
+                </p>
+            </section>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Votre Organisation. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
